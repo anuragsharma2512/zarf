@@ -1,6 +1,7 @@
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
 import starlightSidebarTopics from "starlight-sidebar-topics";
+import starlightLlmsTxt from "starlight-llms-txt";
 import { rehypeHeadingIds, unified } from "@astrojs/markdown-remark";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import remarkGemoji from "remark-gemoji";
@@ -158,7 +159,13 @@ export default defineConfig({
         "@fontsource/source-code-pro/400.css",
       ],
       lastUpdated: true,
-      plugins: [starlightSidebarTopics(topics, { topics: topicsOption })],
+      plugins: [
+  starlightSidebarTopics(topics, { topics: topicsOption }),
+  starlightLlmsTxt({
+    description: "Zarf is a free, open-source tool for air-gapped Kubernetes software delivery.",
+  }),
+],
     }),
   ],
+  site: "https://docs.zarf.dev",
 });
